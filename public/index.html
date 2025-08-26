@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="style.css">
+
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sesli Bildirim Demo</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Roboto, sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+        }
+        
+        #map {
+            height: 100vh;
+            width: 100%;
+        }
+        
+        #controls {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        input[type="text"],
+        select {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s border-color;
+        }
+        
+        input[type="text"]:focus,
+        select:focus {
+            border-color: #007bff;
+        }
+        
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s background;
+        }
+        
+        button:hover {
+            background: #0056b3;
+        }
+        
+        #voiceBtn {
+            background: #ff5722;
+        }
+        
+        #voiceBtn:hover {
+            background: #e64a19;
+        }
+        
+        #status {
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        @media (max-width: 768px) {
+            #controls {
+                flex-direction: column;
+                align-items: stretch;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 90%;
+            }
+            input[type="text"],
+            select,
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header><b>Sesli Bildirim Demo</b></header>
+    <div id="bg"></div>
+
+    <div id="controls" class="glass">
+        <div class="row">
+            <select id="category">
+        <option value="traffic_accident">Trafik Kazası</option>
+        <option value="fire">Yangın</option>
+        <option value="flood">Sel</option>
+        <option value="earthquake">Deprem</option>
+        <option value="other">Diğer</option>
+      </select>
+            <input id="message" placeholder="Kısa açıklama (opsiyonel)" />
+        </div>
+        <div class="actions">
+            <button id="voiceBtn" class="btn btn-voice">🎙️ Sesle Söyle</button>
+            <button id="sendBtn" class="btn btn-primary">📍 Konumumu Gönder</button>
+        </div>
+        <div id="status" class="status"></div>
+    </div>
+
+    <div id="map"></div>
+    <div class="row">
+        <small id="status"></small>
+    </div>
+    </div>
+    <div id="apikey-backdrop" class="apimodal-backdrop hidden">
+        <div class="apimodal">
+            <div class="apimodal-head">
+                <div class="logo">🔐</div>
+                <div>
+                    <h3>API Anahtarı Gerekli</h3>
+                    <p>Sunucuya bağlanmak için <code>x-api-key</code> giriniz.</p>
+                </div>
+            </div>
+
+            <form id="apikey-form" class="apimodal-form">
+                <label for="apikey-input">API Key</label>
+                <input id="apikey-input" type="text" placeholder="sk_..." required />
+                <div class="apimodal-actions">
+                    <button type="submit" class="btn-primary">Kaydet ve Başla</button>
+                </div>
+            <small id="apikey-error" class="muted" style="color:#ff7a7a;display:none"></small>
+
+        </div>
+    </div>
+
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script src="/index-boot.js" defer></script>
+<script src="/app.js" defer></script>
+
+</body>
+
+</html>

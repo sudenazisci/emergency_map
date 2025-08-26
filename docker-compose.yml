@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: emmap
+      POSTGRES_PASSWORD: emmap
+      POSTGRES_DB: emmap
+   
+    volumes:
+      - emmap_db_data:/var/lib/postgresql/data
+      - ./docker/db-init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U emmap -d emmap"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 5000
+      DATABASE_URL: postgres://emmap:emmap@db:5432/emmap
+      JWT_SECRET: change_me_min_32_chars
+      JWT_EXPIRES: 7d
+      ADMIN_SECRET: change_me_admin
+
+    
+      INCIDENT_TTL_MINUTES: "120"       
+      TIME_WINDOW_MINUTES: "30"        
+      CLUSTER_RADIUS_METERS: "1500"     
+      CONFIRMATION_THRESHOLD: "3"       
+
+
+      ALLOWED_ORIGINS: http://localhost:5000
+      PUBLIC_BASE_URL: http://localhost:5000
+    ports:
+      - "5000:5000"
+
+volumes:
+  emmap_db_data:

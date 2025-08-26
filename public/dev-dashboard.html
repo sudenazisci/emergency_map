@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Developer Dashboard · Emergency Map</title>
+  <link rel="stylesheet" href="/dev-dashboard.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="brand">
+        <div class="logo"></div>
+        <h1> Dashboard</h1>
+      </div>
+      <div class="actions">
+        <button id="btnGoApp"    class="btn ghost">Uygulamaya Git</button>
+        <button id="btnSignOut"  class="btn ghost">Çıkış</button>
+      </div>
+    </header>
+
+
+    <section class="card" id="signupCard" style="display:none">
+      <div class="grid2">
+        <div>
+          <label>Tenant Adı</label>
+          <input id="suTenant" placeholder="Şirket Adı" />
+          <label class="mt10">E-posta</label>
+          <input id="suEmail" placeholder="kisi@ornek.com" />
+          <label class="mt10">Parola</label>
+          <input id="suPass" type="password" placeholder="en az 8 karakter" />
+        </div>
+        <div class="right end">
+          <button id="btnDoSignup" class="btn primary">Kayıt Ol</button>
+          <button id="toLogin"     class="btn ghost">Girişe Dön</button>
+        </div>
+      </div>
+      <p class="muted mt10">Kayıt tamamlanınca ilk API anahtarınız sadece <b>bir kez</b> gösterilir.</p>
+    </section>
+
+<section class="card" id="loginCard">
+  <div class="grid2">
+    <div>
+      <label>E-posta</label>
+      <input id="liEmail" placeholder="kisi@ornek.com" />
+      <label class="mt10">Parola</label>
+      <input id="liPass" type="password" placeholder="********" />
+      >
+      <small id="loginStatus" class="muted mt10"></small>
+    </div>
+    <div class="right end">
+      <button id="btnDoLogin" class="btn primary">Giriş Yap</button>
+      <button id="toSignup"   class="btn ghost">Kayıt Ol</button>
+    </div>
+  </div>
+</section>
+
+
+    <section class="card" id="usageCard" style="display:none">
+      <div class="row space-between center">
+        <div>
+          <div class="muted">Tenant</div>
+          <div class="mono big" id="tenantName">—</div>
+        </div>
+        <div class="right">
+          <button id="btnRefreshKey" class="btn warn">API Key Yenile</button>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="kpis">
+        <div class="kpi"><h3>Günlük İstek</h3><div class="val" id="kpiDailyCount">—</div></div>
+        <div class="kpi"><h3>Günlük Limit</h3><div class="val" id="kpiDailyLimit">—</div></div>
+        <div class="kpi"><h3>Son İstek</h3><div class="val" id="kpiLastReq">—</div></div>
+        <div class="kpi"><h3>Oluşturulma</h3><div class="val" id="kpiCreated">—</div></div>
+      </div>
+    </section>
+   
+  </div>
+
+  <div id="keyModal" class="modal" style="display:none">
+    <div class="modal-card">
+      <div class="row space-between center">
+        <div>
+          <div class="muted">Yeni API Key</div>
+          <div class="mono big" id="newKeyText">—</div>
+          <div class="only-once">Anahtar yalnızca bir kez gösterilir. Kopyalayın!</div>
+        </div>
+        <div class="right">
+          <button id="btnCopy"     class="btn primary">Kopyala</button>
+          <button id="btnUseInApp" class="btn primary">Uygulamada Kullan</button>
+          <button id="btnClose"    class="btn ghost">Kapat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/dev-dashboard.js" defer></script>
+</body>
+</html>
